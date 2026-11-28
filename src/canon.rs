@@ -108,6 +108,10 @@ mod tests {
         let found = unsafe_integers(&json!({"a": {"file_id": 6_675_964_335_526_256_880u64}}));
         assert_eq!(found.len(), 1);
         assert!(found[0].starts_with("$.a.file_id"));
-        assert!(unsafe_integers(&json!({"count": 8127, "id": "34"})).is_empty());
+        let unsafe_ints = unsafe_integers(&json!({"count": 8127, "id": "34"}));
+        assert!(
+            unsafe_ints.is_empty(),
+            "unexpected unsafe integers: {unsafe_ints:?}"
+        );
     }
 }

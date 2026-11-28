@@ -697,7 +697,7 @@ mod tests {
             ),
         ]);
         let (atoms, coverage) = extract(&part);
-        assert!(atoms.is_empty());
+        assert!(atoms.is_empty(), "expected empty, got {atoms:?}");
         assert_eq!(coverage.definitions_skipped, 2);
     }
 
@@ -732,7 +732,7 @@ mod tests {
         p.term = Some("Campus".into());
         let part = part(vec![section("Institutional security policies.", vec![p])]);
         let (atoms, coverage) = extract(&part);
-        assert!(atoms.is_empty());
+        assert!(atoms.is_empty(), "expected empty, got {atoms:?}");
         assert_eq!(coverage.definitions_skipped, 1);
     }
 
