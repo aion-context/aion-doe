@@ -475,9 +475,11 @@ fn editing_data_after_signing_fails_verification() {
     assert!(repo.sync(&upstream.fetcher(), None).1);
 
     let bundle = chain::previous_bundle(&repo.chain()).unwrap().unwrap();
-    assert!(chain::data_matches(&bundle, &repo.data())
-        .unwrap()
-        .is_empty());
+    let mismatches = chain::data_matches(&bundle, &repo.data()).unwrap();
+    assert!(
+        mismatches.is_empty(),
+        "data/ differs from the signed bundle: {mismatches:?}"
+    );
 
     let target = repo.data().join("part-668.json");
     let edited = std::fs::read_to_string(&target)

@@ -585,7 +585,11 @@ mod tests {
     #[test]
     fn undesignated_text_yields_no_tokens() {
         let (lead, rest) = parse_lead("The Secretary considers the following:");
-        assert!(lead.designators.is_empty());
+        assert!(
+            lead.designators.is_empty(),
+            "expected empty, got {:?}",
+            lead.designators
+        );
         assert_eq!(rest, "The Secretary considers the following:");
     }
 
@@ -629,7 +633,11 @@ mod tests {
     #[test]
     fn an_italic_run_with_no_designator_before_it_is_prose() {
         let (lead, rest) = parse_lead("\u{1}See\u{2} the schedule in appendix A.");
-        assert!(lead.designators.is_empty());
+        assert!(
+            lead.designators.is_empty(),
+            "expected empty, got {:?}",
+            lead.designators
+        );
         assert_eq!(lead.heading, None);
         assert_eq!(strip_markers(rest), "See the schedule in appendix A.");
     }
